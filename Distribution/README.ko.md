@@ -2,7 +2,7 @@
 
 [English](README.md) · [프로젝트 소개](../README.ko.md) · [DMG 제작 스크립트](../Scripts/package.sh)
 
-[**DMG 다운로드**](https://github.com/OS-KB/Wallplayer/raw/refs/heads/main/Distribution/Wallplayer-1.0.1-Mac.dmg) · 빌드 11 · Apple Silicon · macOS 14 이상
+[**DMG 다운로드**](https://github.com/OS-KB/Wallplayer/releases/download/v1.0.1/Wallplayer-1.0.1-Mac.dmg) · 빌드 11 · Apple Silicon · macOS 14 이상
 
 **macOS가 첫 실행을 차단할 수 있습니다.** 이 앱은 임시 서명했으며 Developer ID 서명과 Apple 공증을 거치지 않았습니다. 이 서명만으로는 배포자의 신원을 확인할 수 없습니다. [Apple의 공식 안내](https://support.apple.com/ko-kr/102445)를 확인하세요. 확신이 없다면 실행을 멈추고 [소스를 검토](../Sources/Wallplayer)하거나 [직접 빌드](../GUIDE.ko.md#소스에서-직접-빌드)하세요.
 

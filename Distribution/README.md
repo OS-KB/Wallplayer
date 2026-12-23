@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) · [Project overview](../README.md) · [Read the installer script](../Scripts/package.sh)
 
-[**Download the disk image**](https://github.com/OS-KB/Wallplayer/raw/refs/heads/main/Distribution/Wallplayer-1.0.1-Mac.dmg) · Build 11 · Apple silicon · macOS 14+
+[**Download the disk image**](https://github.com/OS-KB/Wallplayer/releases/download/v1.0.1/Wallplayer-1.0.1-Mac.dmg) · Build 11 · Apple silicon · macOS 14+
 
 **macOS may block the first launch.** Wallplayer is ad hoc signed, without a Developer ID signature or Apple notarization. Signing this way does not establish the publisher’s identity. Read [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445). If you’re unsure, stop and [review the source](../Sources/Wallplayer) or [build your own copy](../GUIDE.md#build-from-source).
 

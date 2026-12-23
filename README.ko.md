@@ -8,9 +8,9 @@
   <img width="100%" src="Docs/Images/ko/desktop.webp" alt="Mac 바탕화면 예시. 보관함을 닫아도 Finder 메뉴 막대와 Dock, 폴더와 동영상 아이콘 뒤로 오로라가 흐릅니다.">
 </picture>
 
-**Wallplayer**는 동영상과 GIF를 Mac의 움직이는 배경화면으로 설정하는 무료 오픈 소스 앱입니다. 디스플레이마다 다른 장면을 고르고 메뉴 막대에서 재생을 제어할 수 있습니다. 동영상으로 화면 보호기도 만들 수 있습니다.
+**Wallplayer**는 Mac에서 동영상 배경화면을 쓰고 싶을 때 Wallpaper Engine을 대신할 수 있는 무료 오픈 소스 앱입니다. 디스플레이마다 다른 동영상이나 GIF를 배경화면으로 설정하고, 동영상으로 화면 보호기도 만들 수 있습니다. 로컬 파일은 광고나 구독, 회원 가입 없이 오프라인에서 재생됩니다. 화면을 녹화하지 않고도 [창이 바탕화면을 덮으면 재생을 일시 정지합니다](Sources/Wallplayer/EnergyMonitor.swift).
 
-**[Mac용 Wallplayer 1.0.1 다운로드](https://github.com/OS-KB/Wallplayer/raw/refs/heads/main/Distribution/Wallplayer-1.0.1-Mac.dmg)** · Apple Silicon · macOS 14 이상 · [소스에서 직접 빌드](#소스에서-직접-빌드)
+**[Mac용 Wallplayer 1.0.1 다운로드](https://github.com/OS-KB/Wallplayer/releases/download/v1.0.1/Wallplayer-1.0.1-Mac.dmg)** · Apple Silicon · macOS 14 이상 · [소스에서 직접 빌드](#소스에서-직접-빌드)
 
 <p align="center">
   <a href="README.md">English</a> · <strong>한국어</strong>　│　<a href="GUIDE.ko.md">사용 설명서</a> · <a href="PRIVACY.ko.md">개인정보 보호</a> · <a href="COMPATIBILITY.ko.md">테스트 결과</a> · <a href="LICENSE">MIT 라이선스</a>
@@ -19,7 +19,9 @@
 > [!IMPORTANT]
 > **처음 실행할 때** — 이 앱은 로컬에서 임시 서명했습니다. Developer ID 서명과 Apple 공증을 거치지 않아 macOS가 실행을 차단할 수 있습니다. 열기 전에 [다운로드 파일 검증 방법](Distribution/README.ko.md)과 [Apple 공식 안내](https://support.apple.com/ko-kr/102445)를 확인하세요. 출처가 의심스러우면 실행하지 마세요.
 
-[바탕화면 데모 보기](Docs/Images/en/desktop.mp4) · 앱을 설치하지 않고 체험하려면 [프로젝트 ZIP](https://github.com/OS-KB/Wallplayer/archive/refs/heads/main.zip)을 풀고 `Docs/index.html`을 여세요. 영어로 만든 모의 바탕화면에서 보관함, 재생 제어와 설정 화면을 살펴볼 수 있습니다. 실제 Mac 설정은 바뀌지 않습니다.
+[**브라우저에서 체험하기**](https://os-kb.github.io/Wallplayer/#try) · [바탕화면 영상 보기](Docs/Images/en/desktop.mp4)
+
+모의 Mac 바탕화면에서 Dock의 Wallplayer 아이콘을 클릭해 보세요. 설치 없이 실제 앱의 보관함과 설정 화면을 살펴볼 수 있습니다. Mac 설정은 바뀌지 않습니다. 오프라인에서는 [프로젝트 ZIP](https://github.com/OS-KB/Wallplayer/archive/refs/heads/main.zip)을 풀고 `Docs/index.html`을 여세요.
 
 ## 표지 속 배경화면 사용하기
 
@@ -28,6 +30,13 @@
 3. 디스플레이를 선택하고 **적용**을 누르세요. 보관함을 닫은 뒤 **Option 키를 누른 채 메뉴 막대 아이콘을 클릭**하면 일시 정지하거나 다시 재생합니다.
 
 **기본 배경화면 사용**을 선택하거나 앱을 종료하면 원래 배경화면이 보입니다. 기본 설정에서는 원본 파일을 그 자리에서 읽으므로 먼저 오래 보관할 폴더에 저장하세요.
+
+<details>
+<summary><strong>Wallpaper Engine이 있어야 하나요?</strong></summary>
+
+내 동영상이나 GIF를 쓸 때는 Wallpaper Engine을 구매하거나 Steam에 로그인할 필요가 없습니다. [Steam 창작마당](GUIDE.ko.md#steam-창작마당-링크로-가져오기)에서 직접 내려받을 때만 Wallpaper Engine을 보유한 Steam 계정이 필요합니다. 지원 형식은 동영상, GIF, 웹 프로젝트입니다. 장면(Scene), 실행 앱, `.pkg` 파일은 지원하지 않습니다.
+
+</details>
 
 <details>
 <summary><strong>YouTube 링크로 해 보기</strong> · Walliverse의 Cat in the Swamp</summary>
@@ -62,7 +71,7 @@
 | 바탕화면이 가려진 걸 어떻게 아나요? | 창의 위치, 크기, 레이어와 불투명도를 확인합니다. 화면을 녹화하지 않습니다. | [창 가림 감지](Sources/Wallplayer/EnergyMonitor.swift) · [테스트](Tests/WallplayerTests/CoverageTests.swift) |
 | 음악을 듣거나 녹음하나요? | Core Audio로 어떤 프로세스가 소리를 출력 중인지 확인합니다. 마이크나 실제 음성 데이터는 사용하지 않습니다. | [오디오 감지](Sources/Wallplayer/OtherAudioMonitor.swift) |
 | 어떤 정보가 남나요? | 경로, 주소, 설정과 디스플레이 선택을 Mac에 평문으로 저장합니다. 비밀 키나 토큰이 든 주소는 피하세요. | [보관함 저장](Sources/Wallplayer/LibraryState.swift) |
-| 언제 인터넷에 연결되나요? | 웹 페이지와 HTML 프로젝트는 스크립트를 실행하거나 서버에 접속할 수 있습니다. 일반 웹 배경화면은 기본적으로 인터넷 연결을 허용합니다. 전용 YouTube 플레이어는 먼저 동의를 받으며 Steam 다운로드는 선택 사항입니다. | [웹 권한](Sources/Wallplayer/WebSurface.swift) · [동의 화면](Sources/Wallplayer/RemoteDisclosure.swift) · [Steam 설치](Sources/Wallplayer/SteamInstall.swift) |
+| 언제 인터넷에 연결되나요? | 일반 웹 배경화면은 기본적으로 인터넷에 연결되며 스크립트를 실행할 수 있습니다. Wallplayer는 전용 YouTube 플레이어를 불러오기 전에 동의를 구합니다. YouTube에서 광고를 표시할 수 있습니다. 창작마당 다운로드는 Steam에 연결됩니다. | [웹 권한](Sources/Wallplayer/WebSurface.swift) · [동의 화면](Sources/Wallplayer/RemoteDisclosure.swift) · [Steam 설치](Sources/Wallplayer/SteamInstall.swift) |
 
 [앱별 일시 정지 예시](Docs/Images/ko/playback.png) · [개인정보 보호 화면](Docs/Images/ko/privacy.png) · [개인정보 처리방침 전문](PRIVACY.ko.md)
 
