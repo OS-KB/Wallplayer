@@ -1,0 +1,20 @@
+# Local SwiftPM and Xcode state
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Generated application bundles
+/dist/
+.DS_Store
+
+# Local credentials, development files and personal libraries
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.xcuserdatad
+Library.json

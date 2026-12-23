@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A free, open-source video wallpaper and screen saver app for macOS. See the desktop, explore the app and check the Swift source.">
+<link rel="icon" href="Images/Wallplayer.png">
+<title>Wallplayer — Live wallpapers for Mac</title>
+<style>
+:root{font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;color:#161619;background:#fafafa;--line:#d7d7db;--dim:#57585e;--link:#095bbd;--edge:clamp(18px,5vw,72px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,p,h1,h2,h3,figure,ul{margin:0}
+a{color:var(--link);text-underline-offset:.16em}
+a:hover{text-decoration-thickness:2px}
+button{color:inherit;border:none;background:transparent;cursor:pointer;padding:0;font:inherit;line-height:1.25;letter-spacing:inherit}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #ed923c;outline-offset:4px}
+svg{width:1.08em;height:1.08em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em;flex:none}
+.wrap{width:min(1180px,100% - 2 * var(--edge));margin:auto}
+.hero{background:#0a0a18;color:white;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:clamp(505px,78svh,930px)}
+.hero video,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 50%;z-index:-2}
+.shade{background:linear-gradient(103deg,#0505169e,#0a071757 39%,#0a0c1c05 72%),linear-gradient(0deg,#090519a1,transparent 25%,transparent 72%,#08041440);z-index:-1}
+.hero a,.night a{color:inherit}
+nav,.row,.actions,.sample,.status,.modes,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav,.row,footer{justify-content:space-between}
+nav.wrap{padding-block:28px;margin-block:0;justify-content:flex-end;gap:clamp(19px,3.4vw,42px);font-size:15px;font-weight:550}
+nav a,.pill,.sample a,footer a{text-decoration:none}
+nav a:hover,.row a:hover,footer a:hover{text-decoration:underline}
+.hero-copy{padding:64px 0 80px;display:flex;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;text-shadow:0 2px 24px #03010b75,0 1px 4px #03010b50}
+h1{font-size:clamp(77px,10.25vw,154px);font-stretch:condensed;font-weight:750;line-height:1.03;letter-spacing:-.059em;margin-left:-.045em}
+.hero-copy>p{font-size:clamp(22px,2.3vw,34px);line-height:1.17;font-weight:520;letter-spacing:-.035em;text-wrap:balance;margin:15px 0 30px;max-width:19em}
+.actions{gap:12px;text-shadow:none}
+.pill,.round{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:100px;background:white;color:#15151b!important;font-size:16px;line-height:1.2;font-weight:600;padding:14px 21px;letter-spacing:-.018em}
+.pill.glass,.hero .round{color:white!important;border:1px solid #ffffff6b;background:#08091966;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.round{width:42px;height:42px;flex:none;padding:0}
+.round svg{width:18px;height:18px}
+.round:hover,.pill:hover{opacity:.86}
+.fill svg{fill:currentColor;stroke-width:.7}
+.hero-copy small{font-size:14px;max-width:40em;margin-top:16px;line-height:1.45;color:#fcfbff;text-shadow:0 1px 5px #020315}
+.row.wrap{margin-block:0;padding-bottom:27px;font-size:15px;font-weight:550;letter-spacing:-.015em}
+.sample{gap:12px}
+.track{height:3px;width:clamp(90px,12vw,180px);display:block;background:#ffffff50;border-radius:4px;overflow:hidden}
+.track i{display:block;background:white;height:100%;transform:scaleX(0);transform-origin:left}
+#time{font-variant-numeric:tabular-nums;font-size:13px;font-weight:450}
+#try{padding:clamp(24px,4vw,62px) 0 clamp(58px,8vw,112px);scroll-margin-top:0}
+#try>.wrap{max-width:min(1168px,max(830px,calc((100svh - 184px) * 1.6)))}
+.stage{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:8/5;background:#100c1e;overflow:hidden;container-type:inline-size;color:white;box-shadow:0 12px 40px #0a051c24,0 2px 4px #05062020;border-radius:clamp(6px,1.1vw,16px);font-size:14px}
+.stage>video{display:block;width:100%;height:100%;position:absolute;inset:0}
+.stage button,.stage a{cursor:pointer}
+.stage :focus-visible{outline-color:#87d9ff;outline-offset:-1px}
+.spot{display:block;position:absolute;border-radius:.6cqw;line-height:1;transition:background .12s}
+.spot:hover,.spot:focus-visible,.spot[aria-expanded=true]{background:#ffffff2e}
+.dock{height:7.5%;bottom:1.95%;width:4.18%;transform:translateX(-50%);border-radius:1.05cqw}
+.dock[data-tip]::before{position:absolute;content:attr(data-tip);pointer-events:none;bottom:115%;left:50%;transform:translateX(-50%);display:none;white-space:nowrap;border-radius:1cqw;font-size:1.13cqw;font-weight:500;padding:.62cqw .96cqw;background:#232029ee;border:1px solid #ffffff3b;box-shadow:0 .42cqw 1.2cqw #0005;color:white}
+.dock:hover::before,.dock:focus-visible::before{display:block}
+#menuTrigger{left:75.2%;top:0;height:3.5%;width:3.1%;border-radius:.4cqw;z-index:5}
+#menuTrigger.stopped:after{position:absolute;display:block;content:"";left:37%;top:29%;width:23%;height:41%;background:linear-gradient(90deg,#200612 0 18%,white 18% 38%,#200612 38% 64%,white 64% 84%,#200612 84%);border-radius:2px}
+#folder{right:.55%;top:5.35%;width:7%;height:11.4%}
+#file{right:.55%;top:18.9%;width:7%;height:11%}
+#finder{left:3%;width:4.9%;top:0;height:3.5%}
+#menu{position:absolute;right:7%;top:3.58%;z-index:7;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);background:#292530db;border:.7px solid #fdfcff4d;box-shadow:0 1cqw 2.4cqw #0401156b;border-radius:1.2cqw;width:clamp(185px,24.2cqw,285px);font-size:clamp(12px,1.16cqw,16px);padding:.46em;overflow:auto;max-height:88%}
+#menu b{display:block;padding:.45em .72em;font-weight:590;color:#efedf4d9;font-size:.9em}
+#menu button{width:100%;display:flex;text-align:left;align-items:center;gap:.7em;padding:.38em .6em;border-radius:.53em}
+#menu button:hover,#menu button:focus-visible{background:#1775e6}
+#menu button:disabled{opacity:.6;background:none}
+#menu hr{border:0;border-top:1px solid #ffffff2a;margin:.38em .6em}
+#menu em{margin-left:auto;font-style:normal;opacity:.65}
+.native{position:absolute;left:50%;top:46.9%;width:73%;transform:translate(-50%,-50%);z-index:3;border-radius:1.17cqw;filter:drop-shadow(0 2.4cqw 3.7cqw #02010dad) drop-shadow(0 .21cqw .4cqw #02010680)}
+.native:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff57;border-radius:inherit}
+.native img{width:100%;display:block;border-radius:inherit}
+.native button{position:absolute;border-radius:1cqw;z-index:1}
+.native button:hover{background:#fff2}
+.native .native-image{display:block;position:relative;cursor:zoom-in;width:100%;z-index:0}
+.native[data-now="inspector"]{width:76%}
+.native[data-now="playback"],.native[data-now="privacy"],.native[data-now="about"]{width:63%}
+#activeApp{position:absolute;left:2.75%;height:3.5%;top:0;display:flex;align-items:center;padding:0 .77cqw;width:32%;font-size:1.065cqw;font-weight:500;background:linear-gradient(90deg,#100514 0%,#130413 89%,transparent);white-space:pre;letter-spacing:0}
+#activeApp b{margin-right:1.64cqw;font-weight:700}
+#activeApp span{word-spacing:1.28cqw}
+#restore{position:absolute;bottom:12.4%;left:50%;transform:translateX(-50%);font-size:clamp(11px,1.4cqw,16px);padding:.66em 1.2em;background:#0a091bd9;border:1px solid #fff5;border-radius:2em}
+#zoom{border:none;background:transparent;max-width:98vw;max-height:96dvh;padding:0;overflow:visible}
+#zoom::backdrop{background:#0b0814cc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#zoom img{display:block;max-width:95vw;max-height:93dvh;object-fit:contain}
+#shrink{display:block;cursor:zoom-out}
+.console{padding-top:23px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px}
+.status{gap:12px;font-size:15px;line-height:1.32}
+.status .round{background:#19191b;color:#fff!important}
+.status strong{font-weight:620;display:block}
+.status span{font-size:13px;color:var(--dim)}
+.modes{gap:4px}
+.modes button{padding:9px 13px;border-radius:100px;font-size:14px;font-weight:550;letter-spacing:-.014em}
+.modes button:hover{background:#1617240b}
+:is(.modes) button[aria-pressed=true]{background:#202023;color:#fff}
+#trust,#install{padding:clamp(58px,7vw,108px) 0}
+#trust{background:#efeff1}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:3em 9%}
+.columns h2{font-size:clamp(36px,4.15vw,63px);font-weight:650;letter-spacing:-.055em;line-height:1.05;margin-bottom:27px;text-wrap:balance}
+.columns h3{font-size:26px;letter-spacing:-.037em;font-weight:630}
+.copy p,.columns .copy>.pill{margin-top:18px}
+.copy p{letter-spacing:-.014em;max-width:57ch}
+.source{border-top:1px solid #cacbd0;list-style:none;padding:0}
+.source a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid #cacbd0;text-decoration:none}
+.source a:hover b{text-decoration:underline}
+.source b{font-weight:600;letter-spacing:-.02em}
+.source small{line-height:1.42;color:var(--dim);display:block;margin-top:4px}
+.night{background:#151519;color:#fff}
+.night p{color:#e8e8ea}
+pre{overflow:auto;font-size:14px;color:#f3f3f5;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35;padding:20px 0}
+.columns>div{min-width:0}
+p.fine,footer{font-size:14px;color:#c6c7cf}
+footer{border-top:1px solid #ffffff30;padding-block:30px 47px;align-items:flex-start}
+footer p{max-width:64ch;flex:1}
+footer>div{display:flex;flex-wrap:wrap;gap:20px}
+@media(max-width:940px){
+ .wrap{width:min(91%,1180px)}
+ .hero-copy{padding-block:55px 66px}
+ .columns{grid-template-columns:1fr;gap:32px}
+ .copy p{max-width:65ch}
+ .console{gap:16px}.modes{gap:4px}
+ .modes button{font-size:13px;padding:8px 10px}
+ footer{display:block}footer>div{margin-top:23px}
+}
+@media(max-width:740px){
+ .hero{min-height:clamp(532px,74svh,770px)}.hero video{object-position:49% 50%}
+ .shade{background:linear-gradient(0deg,#040513ed 0%,#080715b8 45%,transparent 76%,#06051b5e)}
+ nav.wrap{padding-block:21px;font-size:14px}
+ .hero-copy{padding:122px 0 44px;justify-content:flex-end}
+ h1{font-size:clamp(59px,15.7vw,97px)}.hero-copy>p{max-width:18em;margin:9px 0 23px}
+ .actions{gap:9px}.pill{font-size:14px;padding:13px 16px}
+ .hero-copy small{font-size:13px;max-width:39ch}
+ .row.wrap{font-size:13px;gap:10px;padding-bottom:19px}
+ .track,#time{display:none}.round{width:38px;height:38px}
+ .stage{border-radius:7px}
+ #menu{font-size:clamp(11px,2.4cqw,13px)}
+ .console{padding-top:17px;align-items:flex-start;gap:13px}
+ .status{gap:10px;font-size:14px}.status span{font-size:12px}
+ .modes{gap:1px;flex-wrap:wrap}
+ .modes button{font-size:13px;padding:10px 4px}
+ .columns p{font-size:16px}.columns p.fine{font-size:14px}
+ .source small{font-size:14px}pre{font-size:12px}
+ .dock[data-tip]::before{font-size:11px;padding:5px 8px;border-radius:5px}
+ #try>.wrap{width:calc(100% - 32px)}
+ .native[data-now]{width:79%}
+ .native[data-now="inspector"]{width:77%}
+ .native[data-now="privacy"],.native[data-now="playback"],.native[data-now="about"]{width:64%}
+}
+@media(max-width:390px){
+ .pill{font-size:13px;gap:5px;padding:12px 10px}.hero-copy>p{font-size:20px}.actions{gap:6px}
+ .hero-copy small{max-width:34ch}
+ .modes button{font-size:12px;padding:8px 7px}
+ .sample{gap:7px}.row.wrap{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hint{font-size:16px;line-height:1.48;margin:23px 0 4px;letter-spacing:-.012em}
+.under{font-size:14px;color:var(--dim);line-height:1.44}
+.behaviour{margin:30px 0 0;border-top:1px solid var(--line);font-size:16px}
+.behaviour div{display:grid;grid-template-columns:24% auto;gap:4%;border-bottom:1px solid var(--line);padding:20px 0}
+.behaviour dt{font-weight:600;letter-spacing:-.015em}
+.behaviour dd{margin:0;color:#39393f;letter-spacing:-.01em}
+@media(max-width:740px){
+ .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
+ .modes button{min-height:38px;font-size:14px}
+ .hint{font-size:15px;margin:16px 0 7px}.under{font-size:13px}
+ .behaviour{margin-top:23px;font-size:15px}
+ .behaviour div{display:block;padding:15px 0}.behaviour dt{margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+ <symbol id="stack" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="13" rx="3"/><path d="M6 5h9a7 7 0 0 1 7 7v4"/></symbol>
+ <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+</svg>
+<header id="top" class="hero">
+ <video muted loop playsinline id="heroVideo" src="../Examples/Aurora.mp4" preload="auto" aria-hidden="true"></video>
+ <div class="shade"></div>
+ <nav class="wrap" aria-label="Main">
+  <a href="https://github.com/OS-KB/Wallplayer/blob/main/GUIDE.md">User guide</a><a href="#trust">Privacy</a><a href="https://github.com/OS-KB/Wallplayer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ </nav>
+ <div class="wrap hero-copy">
+  <h1>Wallplayer</h1>
+  <p>Free, open-source video wallpapers and screen savers for Mac.</p>
+  <div class="actions">
+   <a class="pill" href="#try">Try the desktop <svg aria-hidden="true"><use href="#down"/></svg></a>
+   <a class="pill glass" href="https://github.com/OS-KB/Wallplayer/raw/refs/heads/main/Distribution/Wallplayer-1.0.1-Mac.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download 1.0.1</a>
+  </div>
+  <small>Apple silicon · macOS 14 or later<br>This build isn’t notarized. <a href="#install">Check before opening</a>.</small>
+ </div>
+ <div class="wrap row">
+  <div class="sample">
+   <button class="round fill" id="toggle" aria-label="Play cover"><svg aria-hidden="true"><use id="toggleIcon" href="#play"/></svg></button>
+   <a id="sample" href="../Examples/Aurora.mp4" download="Aurora.mp4">Aurora · 1080p <svg aria-hidden="true"><use href="#download"/></svg></a>
+   <div class="track" aria-hidden="true"><i id="progress"></i></div><span aria-hidden="true" id="time">0:00 / 0:10</span>
+  </div>
+
+ </div>
+</header>
+<main>
+ <section aria-label="Mac desktop demo" id="try">
+  <div class="wrap">
+   <figure>
+    <div class="stage" id="stage" role="group" aria-label="Simulated macOS desktop with interactive Dock and Wallplayer menu">
+     <video id="example" playsinline muted loop preload="auto" poster="Images/en/desktop.jpg" src="Images/en/desktop.mp4" aria-label="The aurora moves above Earth behind the Finder menu bar, Dock, a Wallpapers folder and Aurora.mp4."></video>
+     <button class="spot" id="finder" aria-label="Reveal the desktop" data-mode="desktop"></button>
+     <button class="spot" id="folder" data-mode="library" aria-label="Open the sample wallpaper library" title="Open Library"></button>
+     <a class="spot" id="file" aria-label="Save the sample Aurora.mp4" title="Save Aurora.mp4" href="#sample" download="Aurora.mp4"></a>
+     <button class="spot dock" data-mode="desktop" data-tip="Finder" aria-label="Finder · Show desktop" style="left:20.15625%"></button>
+     <button class="spot dock" data-mode="library" data-tip="Wallplayer" aria-label="Wallplayer · Open Library" style="left:70.78125%"></button>
+     <div id="activeApp" aria-hidden="true" hidden><b id="appName"></b><span id="menutext"></span></div>
+     <button id="menuTrigger" class="spot" aria-expanded="false" aria-controls="menu" aria-label="Wallplayer menu" title="Wallplayer · Option-click to play or pause"></button>
+     <div role="group" aria-label="Wallplayer menu" id="menu" hidden>
+      <b id="menuTitle">Wallplayer</b>
+      <button data-mode="library"><svg aria-hidden="true"><use href="#stack"/></svg>Open Library <em>⌘O</em></button>
+      <button id="menuToggle" class="fill"><svg aria-hidden="true"><use id="menuIcon" href="#pause"/></svg><span id="menuAction">Pause</span></button>
+      <hr>
+      <button data-mode="inspector"><svg aria-hidden="true"><use href="#settings"/></svg>Current Wallpaper</button>
+      <button data-mode="playback">Settings… <em>⌘,</em></button>
+      <button data-mode="desktop">Show Desktop</button>
+     </div>
+     <div id="native" class="native" hidden>
+      <button id="full" class="native-image" aria-label="Enlarge this Wallplayer screenshot"><img alt="" id="screen"></button>
+      <button id="closeWindow" aria-label="Close this window" title="Close"></button>
+      <button id="hideWindow" aria-label="Minimize this window" title="Minimize"></button>
+      <button id="zoomWindow" aria-label="Zoom this window" title="Zoom"></button>
+      <button id="showSettings" data-mode="playback" aria-label="Show playback settings" title="Settings"></button>
+      <button id="showInspector" data-mode="inspector" aria-label="Show wallpaper controls" title="Wallpaper controls"></button>
+     </div>
+     <button id="restore" hidden>Restore window</button>
+    </div>
+    <figcaption class="console">
+     <div class="status">
+      <button id="exampleToggle" class="round fill" aria-label="Play desktop"><svg aria-hidden="true"><use id="exampleIcon" href="#play"/></svg></button>
+      <div role="status"><strong id="state">Aurora.mp4</strong><span id="context">Desktop visible</span></div>
+     </div>
+     <div class="modes" role="group" aria-label="Wallplayer screenshots">
+      <button data-mode="desktop" aria-pressed="true">Desktop</button>
+      <button data-mode="library" aria-pressed="false">Library</button>
+      <button data-mode="inspector" aria-pressed="false">Controls</button>
+      <button data-mode="playback" aria-pressed="false">Playback</button>
+      <button data-mode="privacy" aria-pressed="false">Privacy</button>
+      <button data-mode="about" aria-pressed="false">About</button>
+     </div>
+    </figcaption>
+   </figure>
+   <p class="hint" id="hint" aria-live="polite">Click Wallplayer in the Dock to open the library. Option-click its menu bar icon to pause or resume.</p>
+   <p class="under">The desktop is simulated. The app windows are native Wallplayer screenshots. This preview uses a silent clip and leaves your Mac unchanged.</p>
+   <dl class="behaviour">
+    <div><dt>Safari and Chrome</dt><dd>Go full screen and the wallpaper pauses on that display. Return to the desktop and it resumes.</dd></div>
+    <div><dt>Spotify</dt><dd>When you play music, Wallplayer can mute the wallpaper’s audio while the video keeps moving.</dd></div>
+    <div><dt>Notion and Canva</dt><dd>Add either Mac app to the pause list. The wallpaper stays paused while that app is running, even when minimized. A browser tab alone won’t trigger the rule.</dd></div>
+   </dl>
+  </div>
+ </section>
+ <dialog id="zoom" aria-label="Enlarged Wallplayer screenshot"><button id="shrink" aria-label="Close enlarged screenshot"><img id="enlarged" alt=""></button></dialog>
+<section id="trust">
+  <div class="wrap columns">
+   <div class="copy">
+    <h2>What can Wallplayer see?</h2>
+    <p>Local videos and GIFs work offline. Wallplayer runs without an account, analytics or a developer server. You can leave Accessibility access off.</p>
+    <p>Your Mac stores library paths, URLs and settings in plain text. Web wallpapers can run scripts and contact outside servers. Ordinary web pages have internet access by default. The dedicated YouTube player asks first.</p>
+    <p><a href="https://github.com/OS-KB/Wallplayer/blob/main/PRIVACY.md">Read the privacy guide</a></p>
+   </div>
+   <ul class="source">
+    <li><a href="https://github.com/OS-KB/Wallplayer/blob/main/Sources/Wallplayer/EnergyMonitor.swift"><span><b>Window coverage</b><small>Checks window positions, sizes and opacity without recording your screen.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+    <li><a href="https://github.com/OS-KB/Wallplayer/blob/main/Sources/Wallplayer/OtherAudioMonitor.swift"><span><b>Sound detection</b><small>Checks which processes have active output without using the microphone or reading audio samples.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+    <li><a href="https://github.com/OS-KB/Wallplayer/blob/main/Sources/Wallplayer/WebSurface.swift"><span><b>Web playback</b><small>See how WebKit handles pages, player requests and navigation.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+    <li><a href="https://github.com/OS-KB/Wallplayer/blob/main/LICENSE"><span><b>MIT license</b><small>You can study, change, share and sell copies. Keep the copyright and license notices.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+   </ul>
+  </div>
+ </section>
+ <section class="night" id="install">
+  <div class="wrap columns">
+   <div class="copy">
+    <h2>First launch</h2>
+    <p>Wallplayer 1.0.1 runs on Apple silicon Macs with macOS 14 or later. The download is ad hoc signed. It has no Developer ID signature or Apple notarization, so macOS may block it. If you’re unsure, leave the warning in place.</p>
+    <a class="pill" href="https://github.com/OS-KB/Wallplayer/blob/main/Distribution/README.md">Verify the download <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p class="fine"><a href="https://support.apple.com/en-us/102445">Apple’s first-launch guide</a> · <a href="https://github.com/OS-KB/Wallplayer/blob/main/GUIDE.md">User guide</a></p>
+   </div>
+   <div class="copy">
+    <h3>Build from source</h3>
+    <p>With Apple developer tools and the macOS 26 SDK or newer, run these commands in the <a href="https://github.com/OS-KB/Wallplayer/archive/refs/heads/main.zip">unzipped project</a> on an Apple silicon Mac.</p>
+    <pre><code>swift test
+./Scripts/build.sh
+./Scripts/verify-release.sh dist/Wallplayer.app</code></pre>
+    <p class="fine">All <a href="https://github.com/OS-KB/Wallplayer/blob/main/COMPATIBILITY.md">98 tests</a> passed on one M5 Mac. Wallplayer hasn’t had an independent security audit.</p>
+   </div>
+  </div>
+ </section>
+</main>
+<div class="night">
+ <footer class="wrap">
+  <p><a href="https://science.nasa.gov/svs/iss-views-aurora-from-the-november-11-13-2025-geomagnetic-storm/">Video</a> courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. <a href="https://github.com/OS-KB/Wallplayer/blob/main/Examples/README.md">Demo credits and edits</a></p>
+  <div><a href="https://github.com/OS-KB/Wallplayer/blob/main/README.ko.md" lang="ko">한국어</a><a href="https://github.com/OS-KB/Wallplayer/issues">Report a bug</a><a href="#top">Top ↑</a></div>
+ </footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const video = $('heroVideo'), example = $('example');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const screens = {
+ library: ['Images/en/library.png', 'Wallplayer with six sample wallpapers. Aurora is applied to all displays.',1010,610],
+ inspector: ['Images/en/inspector.png','Controls for playback speed, frame rate, loop points and screen saver export.',1140,750],
+ playback: ['Images/en/playback.png','Playback settings with Safari and Chrome in an example pause list.',840,658],
+ privacy: ['Images/en/privacy.png','Privacy preferences, local library storage and YouTube controls.',840,658],
+ about: ['Images/en/about.png','Wallplayer 1.0.1, build 11. © 2026 OS-KB. MIT license.',840,658]
+};
+const names={desktop:'Finder',library:'Library',inspector:'Controls',privacy:'Privacy',playback:'Playback',about:'About'};
+const hints={
+ desktop:$('hint').textContent,
+ library:'In the app, choose a video or GIF and click Apply. Here, click the screenshot to enlarge it or the red button to close it.',
+ inspector:'Change the crop, set a loop or export a local video as a silent screen saver. Click the screenshot to enlarge it.',
+ playback:'Playback settings let you choose which apps pause your wallpaper. The list shown here is an example. It starts empty.',
+ privacy:'See which permissions are optional and how to manage the dedicated YouTube player. Click the screenshot to enlarge it.',
+ about:'The Mac app is free and open source under the MIT license. Click the screenshot to read the details.'
+};
+let mode='desktop', minimized=false;
+let manual=reduced.matches, coverStopped=reduced.matches;
+const nativeMode=()=>Object.hasOwn(screens,mode);
+const selected=()=>names[mode];
+const touchpoints = [...document.querySelectorAll('button[data-mode]')];
+const visible=new Map([[video,true],[example,true]]);
+for(const target of ['file','sample']) $(target).href=video.src;
+video.muted=example.muted=true;
+function playIcon(control,icon,paused,object){
+ const label=(paused?'Play ':'Pause ')+object;
+ $(control).setAttribute('aria-label',label);
+ $(control).title=label;
+ $(icon).setAttribute('href',paused?'#play':'#pause');
+}
+function describe(){
+ playIcon('toggle','toggleIcon',video.paused,'cover');
+ const paused=manual||example.paused;
+ const label=paused?'Paused':'Playing';
+ $('state').textContent=label;
+ $('context').textContent=nativeMode()&&!minimized?'Wallplayer · '+selected():'Aurora.mp4';
+ $('menuTitle').textContent='Wallplayer · '+label;
+ $('menuAction').textContent=paused?'Play':'Pause';
+ $('menuIcon').setAttribute('href',paused?'#play':'#pause');
+ $('menuTrigger').classList.toggle('stopped',paused);
+ $('menuTrigger').title='Wallplayer · '+label+' · Option-click to play or pause';
+ playIcon('exampleToggle','exampleIcon',paused,'desktop');
+ if(video.error){$('toggle').disabled=true;$('time').textContent='Sample unavailable'}
+ if(example.error){$('state').textContent='Still preview';$('exampleToggle').disabled=true;$('context').textContent='Keep the video with the page.'}
+}
+function sync(clip,stopped){
+ if(stopped||document.hidden||!visible.get(clip)){if(!clip.paused)clip.pause()}
+ else if(clip.paused&&!clip.error){clip.play()?.catch(describe)}
+}
+function refresh(){
+ sync(video,coverStopped);
+ sync(example,manual);
+ describe();
+}
+for(const clip of [video,example]){
+ for(const name of ['play','playing','pause','loadeddata','error'])clip.addEventListener(name,describe);
+}
+video.addEventListener('timeupdate',()=>{
+ const clock=n=>'0:'+String(Math.floor(n)).padStart(2,'0');
+ if(Number.isFinite(video.duration)&&video.duration>0){
+  $('progress').style.transform='scaleX('+video.currentTime/video.duration+')';
+  $('time').textContent=clock(video.currentTime)+' / '+clock(video.duration);
+ }
+});
+$('toggle').onclick=()=>{coverStopped=!video.paused;refresh()};
+function toggleDesktop(){
+ manual=!example.paused;
+ refresh();
+}
+$('exampleToggle').onclick=toggleDesktop;
+function pop(open){
+ $('menu').hidden=!open;
+ $('menuTrigger').setAttribute('aria-expanded',String(open));
+}
+$('menuTrigger').onclick=e=>{
+ if(e.altKey){pop(false);toggleDesktop()}
+ else pop($('menu').hidden);
+};
+$('menuToggle').onclick=()=>{toggleDesktop();pop(false);$('menuTrigger').focus({preventScroll:true})};
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('#menu,#menuTrigger'))pop(false);
+});
+document.addEventListener('focusin',e=>{
+ if(!e.target.closest('#menu,#menuTrigger'))pop(false);
+});
+function positionButton(id,x,y,w,h,W,H){
+ Object.assign($(id).style,{left:100*x/W+'%',top:100*y/H+'%',width:100*w/W+'%',height:100*h/H+'%'});
+}
+function screenshot(){
+ const [src,alt,W,H]=screens[mode];
+ const library=mode==='library', controls=mode==='inspector';
+ $('native').dataset.now=mode;
+ $('screen').src=src;
+ $('screen').alt=alt;
+ for(const [i,id] of ['closeWindow','hideWindow','zoomWindow'].entries())positionButton(id,15+23*i,15,22,22,W,H);
+ $('showSettings').hidden=!(library||controls);
+ $('showInspector').hidden=!(library||controls);
+ if(library||controls){
+  positionButton('showSettings',8,H-39,176,35,W,H);
+  positionButton('showInspector',library?415:459,5,42,42,W,H);
+  $('showInspector').dataset.mode=library?'inspector':'library';
+  $('showInspector').title=library?'Show Controls':'Hide Controls';
+  $('showInspector').setAttribute('aria-label',$('showInspector').title);
+ }
+}
+function enlarge(){
+ $('enlarged').src=$('screen').src;
+ $('enlarged').alt=$('screen').alt;
+ $('zoom').showModal();
+}
+$('full').onclick=$('zoomWindow').onclick=enlarge;
+$('zoom').onclick=()=>$('zoom').close();
+function windows(){
+ const showing=!minimized&&nativeMode();
+ $('restore').hidden=!minimized;
+ $('restore').textContent='Restore '+selected();
+ $('native').hidden=$('activeApp').hidden=!showing;
+ $('appName').textContent='Wallplayer';
+ $('menutext').textContent='File Edit Playback Window';
+ if(showing)screenshot();
+ $('hint').textContent=minimized?'The wallpaper keeps playing when you minimize the window. Select Restore to bring it back.':hints[mode];
+ for(const item of touchpoints)if(item.hasAttribute('aria-pressed'))item.setAttribute('aria-pressed',String(item.dataset.mode===mode));
+ refresh();
+}
+function select(next){
+ mode=next;
+ minimized=false;
+ pop(false);
+ windows();
+}
+touchpoints.forEach(item=>item.onclick=()=>{
+ select(item.dataset.mode);
+ if($('stage').getBoundingClientRect().top<0&&$('stage').clientHeight<innerHeight)
+  $('stage').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+});
+$('restore').onclick=()=>{minimized=false;windows()};
+$('hideWindow').onclick=()=>{minimized=true;windows()};
+$('closeWindow').onclick=()=>select('desktop');
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('zoom').open){
+  if(!$('menu').hidden){pop(false);$('menuTrigger').focus({preventScroll:true})}
+  else if(mode!=='desktop')select('desktop');
+ }
+});
+reduced.addEventListener('change',()=>{coverStopped=manual=reduced.matches;refresh()});
+document.addEventListener('visibilitychange',refresh);
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)visible.set(entry.target,entry.isIntersecting);
+  refresh();
+ });
+ observer.observe(video);observer.observe(example);
+}
+select('desktop');
+</script>
+</body>
+</html>
