@@ -4,9 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="A free, open-source video wallpaper and screen saver app for macOS. See the desktop, explore the app and check the Swift source.">
+<title>Wallplayer — Free, open-source live wallpapers for Mac</title>
+<meta name="description" content="A free, open-source alternative to Wallpaper Engine for macOS. Set a video or GIF on each display, create a screen saver, and try the desktop demo in your browser.">
+<meta name="author" content="OS-KB">
+<link rel="canonical" href="https://os-kb.github.io/Wallplayer/">
 <link rel="icon" href="Images/Wallplayer.png">
-<title>Wallplayer — Live wallpapers for Mac</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://os-kb.github.io/Wallplayer/">
+<meta property="og:title" content="Wallplayer — Free, open-source live wallpapers for Mac">
+<meta property="og:description" content="A free, open-source alternative to Wallpaper Engine for macOS. Set a video or GIF on each display, create a screen saver, and try the desktop demo in your browser.">
+<meta property="og:image" content="https://os-kb.github.io/Wallplayer/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="672">
+<meta property="og:image:alt" content="Wallplayer’s Mac library over an aurora seen from the International Space Station.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Wallplayer’s Mac library over an aurora seen from the International Space Station.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Wallplayer",
+  "url": "https://os-kb.github.io/Wallplayer/",
+  "description": "A free, open-source macOS app for live video wallpapers, GIFs and video screen savers.",
+  "operatingSystem": "macOS 14 or later",
+  "processorRequirements": "Apple silicon",
+  "applicationCategory": "DesktopEnhancementApplication",
+  "softwareVersion": "1.0.1",
+  "author": {
+    "@type": "Person",
+    "name": "OS-KB",
+    "url": "https://github.com/OS-KB"
+  },
+  "license": "https://github.com/OS-KB/Wallplayer/blob/main/LICENSE",
+  "downloadUrl": "https://github.com/OS-KB/Wallplayer/releases/download/v1.0.1/Wallplayer-1.0.1-Mac.dmg",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "image": "https://os-kb.github.io/Wallplayer/social.jpg",
+  "screenshot": "https://os-kb.github.io/Wallplayer/Docs/Images/en/desktop.jpg",
+  "sameAs": "https://github.com/OS-KB/Wallplayer",
+  "inLanguage": [
+    "en",
+    "ko"
+  ]
+}
+</script>
 <style>
 :root{font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;color:#161619;background:#fafafa;--line:#d7d7db;--dim:#57585e;--link:#095bbd;--edge:clamp(18px,5vw,72px)}
 *{box-sizing:border-box}
@@ -178,7 +223,7 @@ footer>div{display:flex;flex-wrap:wrap;gap:20px}
  <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
 </svg>
 <header id="top" class="hero">
- <video muted loop playsinline id="heroVideo" src="../Examples/Aurora.mp4" preload="auto" aria-hidden="true"></video>
+ <video muted loop playsinline id="heroVideo" poster="Images/aurora-frame.jpg" src="../Examples/Aurora.mp4" preload="auto" aria-hidden="true"></video>
  <div class="shade"></div>
  <nav class="wrap" aria-label="Main">
   <a href="https://github.com/OS-KB/Wallplayer/blob/main/GUIDE.md">User guide</a><a href="#trust">Privacy</a><a href="https://github.com/OS-KB/Wallplayer">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -188,7 +233,7 @@ footer>div{display:flex;flex-wrap:wrap;gap:20px}
   <p>Free, open-source video wallpapers and screen savers for Mac.</p>
   <div class="actions">
    <a class="pill" href="#try">Try the desktop <svg aria-hidden="true"><use href="#down"/></svg></a>
-   <a class="pill glass" href="https://github.com/OS-KB/Wallplayer/raw/refs/heads/main/Distribution/Wallplayer-1.0.1-Mac.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download 1.0.1</a>
+   <a class="pill glass" href="https://github.com/OS-KB/Wallplayer/releases/download/v1.0.1/Wallplayer-1.0.1-Mac.dmg"><svg aria-hidden="true"><use href="#download"/></svg>Download 1.0.1</a>
   </div>
   <small>Apple silicon · macOS 14 or later<br>This build isn’t notarized. <a href="#install">Check before opening</a>.</small>
  </div>
@@ -206,7 +251,7 @@ footer>div{display:flex;flex-wrap:wrap;gap:20px}
   <div class="wrap">
    <figure>
     <div class="stage" id="stage" role="group" aria-label="Simulated macOS desktop with interactive Dock and Wallplayer menu">
-     <video id="example" playsinline muted loop preload="auto" poster="Images/en/desktop.jpg" src="Images/en/desktop.mp4" aria-label="The aurora moves above Earth behind the Finder menu bar, Dock, a Wallpapers folder and Aurora.mp4."></video>
+     <video id="example" playsinline muted loop preload="metadata" poster="Images/en/desktop.jpg" src="Images/en/desktop.mp4" aria-label="The aurora moves above Earth behind the Finder menu bar, Dock, a Wallpapers folder and Aurora.mp4."></video>
      <button class="spot" id="finder" aria-label="Reveal the desktop" data-mode="desktop"></button>
      <button class="spot" id="folder" data-mode="library" aria-label="Open the sample wallpaper library" title="Open Library"></button>
      <a class="spot" id="file" aria-label="Save the sample Aurora.mp4" title="Save Aurora.mp4" href="#sample" download="Aurora.mp4"></a>
@@ -262,8 +307,8 @@ footer>div{display:flex;flex-wrap:wrap;gap:20px}
   <div class="wrap columns">
    <div class="copy">
     <h2>What can Wallplayer see?</h2>
-    <p>Local videos and GIFs work offline. Wallplayer runs without an account, analytics or a developer server. You can leave Accessibility access off.</p>
-    <p>Your Mac stores library paths, URLs and settings in plain text. Web wallpapers can run scripts and contact outside servers. Ordinary web pages have internet access by default. The dedicated YouTube player asks first.</p>
+    <p>Local videos and GIFs play offline without ads, subscriptions or an account. Wallplayer collects no usage analytics. You can leave Accessibility access off.</p>
+    <p>Your Mac stores library paths, URLs and settings in plain text. Web wallpapers can run scripts and contact outside servers. Ordinary web pages have internet access by default. Wallplayer asks before loading its YouTube player, which may show ads.</p>
     <p><a href="https://github.com/OS-KB/Wallplayer/blob/main/PRIVACY.md">Read the privacy guide</a></p>
    </div>
    <ul class="source">
@@ -325,7 +370,8 @@ let manual=reduced.matches, coverStopped=reduced.matches;
 const nativeMode=()=>Object.hasOwn(screens,mode);
 const selected=()=>names[mode];
 const touchpoints = [...document.querySelectorAll('button[data-mode]')];
-const visible=new Map([[video,true],[example,true]]);
+const observeVisibility='IntersectionObserver' in window;
+const visible=new Map([[video,!observeVisibility],[example,!observeVisibility]]);
 for(const target of ['file','sample']) $(target).href=video.src;
 video.muted=example.muted=true;
 function playIcon(control,icon,paused,object){
@@ -450,7 +496,7 @@ document.addEventListener('keydown',e=>{
 });
 reduced.addEventListener('change',()=>{coverStopped=manual=reduced.matches;refresh()});
 document.addEventListener('visibilitychange',refresh);
-if('IntersectionObserver' in window){
+if(observeVisibility){
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)visible.set(entry.target,entry.isIntersecting);
   refresh();

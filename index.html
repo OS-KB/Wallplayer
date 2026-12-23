@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% capture demo %}{% include_relative Docs/index.html %}{% endcapture -%}
+{{ demo | replace: '"Images/', '"Docs/Images/' | replace: "'Images/", "'Docs/Images/" | replace: '../Examples/', 'Examples/' }}

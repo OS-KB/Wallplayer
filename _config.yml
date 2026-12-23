@@ -1,0 +1,14 @@
+# Serve the same desktop demo that works offline in Docs/index.html.
+# App downloads and documentation stay on GitHub.
+exclude:
+  - "*.md"
+  - Distribution
+  - Docs/index.html
+  - Examples/README.md
+  - Info.plist
+  - LICENSE
+  - Package.swift
+  - ScreenSaver
+  - Scripts
+  - Sources
+  - Tests
